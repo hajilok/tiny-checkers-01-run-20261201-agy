@@ -7,5 +7,5 @@
 A deterministic 8x8 English Draughts (OpenSpiel rules) engine in <= 4,096 bytes of Python 3.13 standard library:
 
 - **36-bit Ghost Bitboards** (`0xF7FBFDFEF`): uniform `+4/+5/-4/-5` diagonal shifts and O(1) capture detection.
-- **16-bit SWAR Dual-Perspective Pair-NNUE (`H=16, B=6`)**: overflow-free incremental bigint accumulators, branchless parallel `CReLU(0..31)`, 6 phase-bucket heads, delta-encoded weights distilled from a deep C++ Teacher NNUE + exact 5-piece OpenSpiel 40-ply EGTB across even and handicap play.
-- **DeepPrune PVS & Deterministic Trial Node Bank**: iterative deepening, compulsory-capture quiescence, 1-reply extension, RFP/Razoring/FPM/LMP/LMR/IIR, depth-preferred transposition table, killers, history aging, 40-ply draw scaling, and 100% deterministic node allocation.
+- **8-bit SWAR Dual-Perspective Pair-NNUE (`H=16, B=4`)**: overflow-free incremental bigint accumulators (`acc ∈ [-75, +84]`), 1-step branchless parallel `ReLU(0..127)`, 4 piece-count phase-bucket heads, centered delta-encoded lossless weights distilled from a Gen-4/Gen-5 C++ Teacher (`H=256`) + exact 5-piece 40-ply EGTB across even and handicap play.
+- **DeepPrune PVS, SmartID & 4-Tier Handicap-Paced Node Bank**: iterative deepening with root aspiration (`±30`) and fail-low extension, compulsory-capture quiescence, 1-reply extension, crowning-safe RFP/Razoring/FPM/LMP/LMR/IIR, depth-preferred transposition table (`q>14` quiet hashing), crowning priority, killers, history aging, keep-alive HTTP, and a 100% deterministic 19.5M trial node bank.
